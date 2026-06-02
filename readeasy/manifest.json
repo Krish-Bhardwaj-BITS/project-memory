@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "ReadEasy — Accessibility Reading Assistant",
+  "version": "1.0.0",
+  "description": "An assistive reading toolkit: text-to-speech, dyslexia mode, reading ruler, text simplifier, reader mode, contrast adjuster, dictionary popup, and keyboard navigation. Makes any webpage easier to read.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "ReadEasy"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "commands": {
+    "toggle-read-aloud": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R",
+        "mac": "Command+Shift+R"
+      },
+      "description": "Read selected text aloud (or pause/resume)"
+    },
+    "toggle-ruler": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Toggle the reading ruler"
+    },
+    "toggle-reader-mode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M",
+        "mac": "Command+Shift+M"
+      },
+      "description": "Toggle reader mode (declutter the page)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/lib/messages.js",
+        "src/features/tts.js",
+        "src/features/ruler.js",
+        "src/features/dyslexia.js",
+        "src/features/simplifier.js",
+        "src/features/reader.js",
+        "src/features/contrast.js",
+        "src/features/dictionary.js",
+        "src/features/keyboard.js",
+        "src/features/bionic.js",
+        "src/content.js"
+      ],
+      "css": ["src/styles/overlay.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/styles/*.css", "fonts/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

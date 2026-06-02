@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '## Project Memory Active' && echo '' && echo 'BEFORE: Search bugs.md (debugging), decisions.md (architecture)' && echo 'AFTER: Log to bugs.md, decisions.md, issues.md' && echo '' && echo '--- Current Context ---' && cat .project_memory/context.md 2>/dev/null || echo '(no context.md)'"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '⚠️ CONTEXT COMPACTING - Update .project_memory/context.md NOW with:' && echo '- Current focus (what you are working on)' && echo '- Pending tasks (incomplete work)' && echo '- Recent changes (what was modified)' && echo '- Next steps (clear instructions for after compaction)' && echo '' && echo 'This preserves session state across context compression.'"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+    "name": "project-memory",
+    "description": "A persistent knowledge system for Claude Code that maintains context across sessions",
+    "tools": ["ClaudeCode"],
+    "created": "2026-04-10",
+    "type": "skill"
+}

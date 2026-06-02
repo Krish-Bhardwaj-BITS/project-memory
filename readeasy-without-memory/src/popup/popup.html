@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadEasy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <h1>📖 ReadEasy</h1>
+      <p class="subtitle">Accessibility reading assistant</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="reading">Reading</button>
+      <button class="tab" data-tab="visual">Visual</button>
+      <button class="tab" data-tab="tools">Tools</button>
+    </nav>
+
+    <!-- Reading Tab -->
+    <section class="panel active" id="panel-reading">
+      <!-- TTS -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">🔊</span>
+          <span class="feature-title">Read Aloud</span>
+        </div>
+        <div class="feature-controls">
+          <button id="tts-start" class="btn btn-primary">Start</button>
+          <button id="tts-stop" class="btn">Stop</button>
+        </div>
+        <div class="feature-settings">
+          <label>Speed: <span id="tts-rate-value">1.0x</span></label>
+          <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1">
+        </div>
+      </div>
+
+      <!-- Dyslexia Mode -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">🔤</span>
+          <span class="feature-title">Dyslexia Mode</span>
+          <label class="toggle">
+            <input type="checkbox" id="dyslexia-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="feature-settings collapsed" id="dyslexia-settings">
+          <label>Font:</label>
+          <select id="dyslexia-font">
+            <option value="OpenDyslexic">OpenDyslexic</option>
+            <option value="Atkinson Hyperlegible">Atkinson Hyperlegible</option>
+            <option value="Comic Sans MS">Comic Sans MS</option>
+            <option value="Arial">Arial</option>
+          </select>
+          <label>Letter Spacing: <span id="letter-spacing-value">0.12em</span></label>
+          <input type="range" id="letter-spacing" min="0" max="0.3" step="0.02" value="0.12">
+          <label>Line Height: <span id="line-height-value">1.8</span></label>
+          <input type="range" id="line-height" min="1.2" max="2.5" step="0.1" value="1.8">
+        </div>
+      </div>
+
+      <!-- Bionic Reading -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">👁️</span>
+          <span class="feature-title">Bionic Reading</span>
+          <label class="toggle">
+            <input type="checkbox" id="bionic-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="feature-desc">Bold word prefixes for faster scanning</p>
+      </div>
+
+      <!-- Text Simplifier -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">📝</span>
+          <span class="feature-title">Simplify Text</span>
+          <label class="toggle">
+            <input type="checkbox" id="simplifier-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="feature-desc">Replace complex words with simpler alternatives</p>
+      </div>
+    </section>
+
+    <!-- Visual Tab -->
+    <section class="panel" id="panel-visual">
+      <!-- Contrast Controls -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">🎨</span>
+          <span class="feature-title">Color & Contrast</span>
+        </div>
+        <div class="feature-settings">
+          <label>Contrast: <span id="contrast-value">100%</span></label>
+          <input type="range" id="contrast" min="50" max="200" value="100">
+          <label>Brightness: <span id="brightness-value">100%</span></label>
+          <input type="range" id="brightness" min="50" max="150" value="100">
+          <label>Saturation: <span id="saturate-value">100%</span></label>
+          <input type="range" id="saturate" min="0" max="200" value="100">
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="invert"> Invert Colors</label>
+            <label><input type="checkbox" id="grayscale"> Grayscale</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Blindness -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">👓</span>
+          <span class="feature-title">Color Blindness</span>
+        </div>
+        <div class="feature-settings">
+          <select id="cb-mode">
+            <option value="none">None</option>
+            <option value="protanopia">Protanopia (Red-blind)</option>
+            <option value="deuteranopia">Deuteranopia (Green-blind)</option>
+            <option value="tritanopia">Tritanopia (Blue-blind)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Reading Ruler -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">📏</span>
+          <span class="feature-title">Reading Ruler</span>
+          <label class="toggle">
+            <input type="checkbox" id="ruler-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="feature-settings collapsed" id="ruler-settings">
+          <label>Focus Height: <span id="ruler-height-value">100px</span></label>
+          <input type="range" id="ruler-height" min="50" max="200" step="10" value="100">
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <button id="reset-visual" class="btn btn-secondary btn-full">Reset All Visual Settings</button>
+    </section>
+
+    <!-- Tools Tab -->
+    <section class="panel" id="panel-tools">
+      <!-- Reader Mode -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">📄</span>
+          <span class="feature-title">Reader Mode</span>
+        </div>
+        <p class="feature-desc">Strip ads and clutter, show article content only</p>
+        <button id="reader-toggle" class="btn btn-primary btn-full">Enter Reader Mode</button>
+      </div>
+
+      <!-- Dictionary -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">📚</span>
+          <span class="feature-title">Dictionary</span>
+          <label class="toggle">
+            <input type="checkbox" id="dictionary-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="feature-desc">Double-click any word for definitions</p>
+      </div>
+
+      <!-- Keyboard Navigation -->
+      <div class="feature">
+        <div class="feature-header">
+          <span class="feature-icon">⌨️</span>
+          <span class="feature-title">Keyboard Navigation</span>
+          <label class="toggle">
+            <input type="checkbox" id="keyboard-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <p class="feature-desc">j/k: paragraphs, h: headings, /: search</p>
+      </div>
+
+      <!-- Shortcuts -->
+      <div class="shortcuts">
+        <h3>Keyboard Shortcuts</h3>
+        <ul>
+          <li><kbd>Ctrl+Shift+R</kbd> Read Aloud</li>
+          <li><kbd>Ctrl+Shift+L</kbd> Reading Ruler</li>
+          <li><kbd>Ctrl+Shift+M</kbd> Reader Mode</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://github.com/example/readeasy" target="_blank">v1.0.0</a>
+    </footer>
+  </div>
+
+  <script src="../lib/messages.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

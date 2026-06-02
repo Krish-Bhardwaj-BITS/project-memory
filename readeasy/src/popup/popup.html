@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReadEasy</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-mark">R</span>
+      <div>
+        <h1>ReadEasy</h1>
+        <p class="tagline">Your accessibility reading toolkit</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="read"   role="tab">🔊 Read</button>
+    <button class="tab"        data-tab="vision" role="tab">👁 Vision</button>
+    <button class="tab"        data-tab="focus"  role="tab">🎯 Focus</button>
+    <button class="tab"        data-tab="tools"  role="tab">🛠 Tools</button>
+  </nav>
+
+  <main>
+    <!-- ============== READ TAB ============== -->
+    <section class="panel active" data-panel="read">
+      <h2>Read aloud</h2>
+      <p class="hint">Have any page read to you, with sentence highlighting.</p>
+      <div class="actions">
+        <button class="primary" id="tts-page">▶ Read whole page</button>
+        <button class="secondary" id="tts-selection">Read selection</button>
+      </div>
+      <div class="row">
+        <button class="icon" id="tts-pause" title="Pause">⏸</button>
+        <button class="icon" id="tts-resume" title="Resume">▶</button>
+        <button class="icon" id="tts-stop" title="Stop">⏹</button>
+      </div>
+      <label class="field">
+        <span>Speed: <strong id="rate-label">1.0×</strong></span>
+        <input type="range" id="rate" min="0.5" max="2.5" step="0.1" value="1.0" />
+      </label>
+      <label class="field">
+        <span>Voice</span>
+        <select id="voice"></select>
+      </label>
+      <p class="kbd-hint">Shortcut: <kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></p>
+    </section>
+
+    <!-- ============== VISION TAB ============== -->
+    <section class="panel" data-panel="vision">
+      <h2>Vision adjustments</h2>
+
+      <div class="card">
+        <h3>Dyslexia mode</h3>
+        <label class="toggle"><input type="checkbox" id="dys-enable" /> Enable</label>
+        <label class="field">
+          <span>Font</span>
+          <select id="dys-font">
+            <option value="opendyslexic">OpenDyslexic</option>
+            <option value="atkinson">Atkinson Hyperlegible</option>
+            <option value="comic">Comic Sans</option>
+            <option value="verdana">Verdana</option>
+            <option value="system">System default</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Letter spacing: <strong id="dys-letter-label">0.05em</strong></span>
+          <input type="range" id="dys-letter" min="0" max="0.3" step="0.01" value="0.05" />
+        </label>
+        <label class="field">
+          <span>Line height: <strong id="dys-line-label">1.7</strong></span>
+          <input type="range" id="dys-line" min="1.2" max="2.5" step="0.1" value="1.7" />
+        </label>
+        <label class="field">
+          <span>Background tint</span>
+          <input type="color" id="dys-bg" value="#fdf6e3" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h3>Contrast & color</h3>
+        <label class="field">
+          <span>Contrast: <strong id="ct-label">100%</strong></span>
+          <input type="range" id="ct" min="0.7" max="2.5" step="0.05" value="1.0" />
+        </label>
+        <label class="field">
+          <span>Brightness: <strong id="br-label">100%</strong></span>
+          <input type="range" id="br" min="0.5" max="1.5" step="0.05" value="1.0" />
+        </label>
+        <label class="field">
+          <span>Saturation: <strong id="sa-label">100%</strong></span>
+          <input type="range" id="sa" min="0" max="2" step="0.05" value="1.0" />
+        </label>
+        <label class="toggle"><input type="checkbox" id="invert" /> Dark mode (invert)</label>
+        <label class="toggle"><input type="checkbox" id="grayscale" /> Grayscale</label>
+        <label class="field">
+          <span>Color-blind filter</span>
+          <select id="cb">
+            <option value="none">None</option>
+            <option value="protanopia">Simulate Protanopia (red-blind)</option>
+            <option value="deuteranopia">Simulate Deuteranopia (green-blind)</option>
+            <option value="tritanopia">Simulate Tritanopia (blue-blind)</option>
+            <option value="daltonize">Daltonize (assist red/green)</option>
+          </select>
+        </label>
+        <button class="secondary small" id="ct-reset">Reset all</button>
+      </div>
+    </section>
+
+    <!-- ============== FOCUS TAB ============== -->
+    <section class="panel" data-panel="focus">
+      <h2>Focus & navigation</h2>
+
+      <div class="card">
+        <h3>Reading ruler</h3>
+        <p class="hint">A highlighted band follows your cursor; the rest dims.</p>
+        <label class="toggle"><input type="checkbox" id="ruler-enable" /> Enable</label>
+        <p class="kbd-hint">Shortcut: <kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></p>
+      </div>
+
+      <div class="card">
+        <h3>Reader mode</h3>
+        <p class="hint">Strip ads/sidebars and show just the article.</p>
+        <button class="primary" id="reader-toggle">Toggle reader mode</button>
+        <p class="kbd-hint">Shortcut: <kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></p>
+      </div>
+
+      <div class="card">
+        <h3>Keyboard navigation</h3>
+        <p class="hint">Adds a "Skip to main", strong focus rings, and <kbd>j</kbd>/<kbd>k</kbd> to jump paragraphs, <kbd>h</kbd> for headings.</p>
+        <label class="toggle"><input type="checkbox" id="kbd-enable" /> Enable</label>
+      </div>
+    </section>
+
+    <!-- ============== TOOLS TAB ============== -->
+    <section class="panel" data-panel="tools">
+      <h2>Reading tools</h2>
+
+      <div class="card">
+        <h3>Text simplifier</h3>
+        <p class="hint">Replaces hard words and shortens long sentences. Works with no internet.</p>
+        <div class="actions">
+          <button class="primary" id="simp-page">Simplify whole page</button>
+          <button class="secondary" id="simp-sel">Simplify selection</button>
+        </div>
+        <button class="secondary small" id="simp-revert">Revert</button>
+      </div>
+
+      <div class="card">
+        <h3>Dictionary on double-click</h3>
+        <p class="hint">Double-click any word for a definition popup with pronunciation.</p>
+        <label class="toggle"><input type="checkbox" id="dict-enable" /> Enable</label>
+      </div>
+
+      <div class="card">
+        <h3>Bionic reading</h3>
+        <p class="hint">Bolds the first half of every word — helps readers with ADHD scan faster.</p>
+        <button class="primary" id="bionic-toggle">Toggle bionic reading</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>v1.0 • All settings saved automatically.</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
