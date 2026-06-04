@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node (if tooling is ever added)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Chrome extension build artifacts
+*.crx
+*.pem
+dist/
+
+# Session-specific project memory (optional — remove if you want to commit context)
+.project_memory/context.md
+
+# Environment
+.env
+.env.local
